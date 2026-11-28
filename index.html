@@ -2,9 +2,10 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TELYON | Data • Analytics • Automation</title>
     <meta name="description" content="TELYON es una startup de datos que transforma información en decisiones inteligentes mediante Analytics, Business Intelligence, IA y Automatización." />
+    <meta name="theme-color" content="#ffffff" />
 
     <!-- Open Graph -->
     <meta property="og:title" content="TELYON | Data • Analytics • Automation" />
@@ -14,760 +15,1577 @@
 
     <link rel="icon" href="Images/TELYON.png" type="image/png" />
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg: #050b16;
-            --bg-deep: #020611;
-            --card-bg: #0b1426;
-            --border: #1c2a4a;
-            --text: #ffffff;
-            --text-muted: #cfd8ff;
-            --text-faint: #7c8ccf;
-            --accent: #4da3ff;
-            --accent-2: #00e0ff;
-            --glow-1: #123cff55;
-            --glow-2: #00e0ff33;
+            --bg: #ffffff;
+            --surface: #f4f6fb;
+            --tint: #f2f5ff;
+            --ink: #0a0f1e;
+            --ink-2: #3a4459;
+            --ink-3: #5b6578;
+            --line: #e4e9f2;
+            --line-strong: #cdd5e4;
+            --signal: #1d3fff;
+            --signal-strong: #1430d6;
+            --signal-soft: #e8ecff;
+            --stream: #00a3c4;
+            --ok: #067a55;
+            --ok-soft: #e3f6ee;
+            --shadow-card: 0 30px 70px -32px rgba(18, 34, 110, .38), 0 2px 8px rgba(18, 34, 110, .06);
+            --container: 1200px;
+            --gutter: clamp(16px, 4vw, 40px);
+            --header-h: 72px;
+            --ease-out: cubic-bezier(.16, 1, .3, 1);
+            --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+            --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+        /* ================= BASE ================= */
+
+        *, *::before, *::after { box-sizing: border-box; }
+        * { margin: 0; }
 
         html {
             scroll-behavior: smooth;
-            overflow-x: hidden;
-            width: 100%;
+            scroll-padding-top: calc(var(--header-h) + 16px);
+            -webkit-text-size-adjust: 100%;
+            scrollbar-color: var(--line-strong) var(--bg);
         }
 
         body {
             background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            width: 100%;
+            color: var(--ink);
+            font-family: var(--font);
+            font-size: 1.0625rem;
+            line-height: 1.6;
+            overflow-x: clip;
+            caret-color: var(--signal);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
+
+        img, svg, canvas { display: block; max-width: 100%; }
+
+        a {
+            color: inherit;
+            text-underline-offset: .22em;
+            text-decoration-thickness: 1px;
+        }
+
+        ::selection { background: var(--signal); color: #fff; }
+
+        :focus-visible {
+            outline: 2px solid var(--signal);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--line-strong);
+            border-radius: 99px;
+            border: 3px solid var(--bg);
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 720;
+            line-height: 1.08;
+            letter-spacing: -0.022em;
+            font-stretch: 108%;
+            text-wrap: balance;
+        }
+
+        p { text-wrap: pretty; }
+
+        .container {
+            width: 100%;
+            max-width: var(--container);
+            margin-inline: auto;
+            padding-inline: var(--gutter);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: 16px; top: -60px;
+            z-index: 100;
+            padding: 10px 16px;
+            background: var(--ink);
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: top .2s var(--ease-out);
+        }
+        .skip-link:focus { top: 12px; }
+
+        .hl { color: var(--signal); }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex: none;
+        }
+
+        /* ================= BUTTONS ================= */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 24px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            font: inherit;
+            font-size: 1rem;
+            font-weight: 620;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, transform .25s var(--ease-out);
+        }
+
+        .btn .icon { width: 18px; height: 18px; transition: transform .25s var(--ease-out); }
+        .btn:hover .icon { transform: translateX(3px); }
+
+        .btn-primary {
+            background: var(--signal);
+            color: #fff;
+            box-shadow: 0 12px 24px -14px rgba(29, 63, 255, .7);
+        }
+        .btn-primary:hover { background: var(--signal-strong); transform: translateY(-1px); }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-ghost {
+            background: #fff;
+            color: var(--ink);
+            border-color: var(--line-strong);
+        }
+        .btn-ghost:hover { border-color: var(--ink); }
+
+        .btn-sm { min-height: 44px; padding: 0 18px; font-size: .95rem; }
 
         /* ================= HEADER ================= */
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 28px 8%;
+        .site-header {
             position: fixed;
-            width: 100%;
-            background: rgba(5, 11, 22, 0.85);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
+            inset: 0 0 auto 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, .96);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s, box-shadow .3s;
         }
 
-        .logo {
+        .site-header.is-scrolled {
+            border-bottom-color: var(--line);
+            box-shadow: 0 10px 28px -22px rgba(18, 34, 110, .35);
+        }
+
+        .header-inner {
+            height: var(--header-h);
             display: flex;
             align-items: center;
-            gap: 14px;
+            justify-content: space-between;
+            gap: 24px;
         }
 
-        .logo-img {
-            width: 52px;
-            height: 52px;
-            object-fit: contain;
-        }
-
-        .logo-text {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 2px;
-        }
-
-        nav {
-            display: flex;
+        .brand {
+            display: inline-flex;
             align-items: center;
-        }
-
-        nav a {
-            margin-left: 28px;
+            gap: 10px;
             text-decoration: none;
-            color: var(--text-muted);
-            font-weight: 500;
-            transition: 0.3s;
         }
 
-        nav a:hover {
-            color: var(--accent);
+        .brand img { width: 36px; height: 36px; object-fit: contain; }
+
+        .brand-word {
+            font-weight: 800;
+            font-stretch: 125%;
+            font-size: 1.05rem;
+            letter-spacing: .08em;
         }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav a:not(.btn) {
+            padding: 10px 12px;
+            border-radius: 8px;
+            color: var(--ink-2);
+            font-weight: 500;
+            text-decoration: none;
+            transition: color .2s, background-color .2s;
+        }
+
+        .nav a:not(.btn):hover { color: var(--ink); background: var(--surface); }
+        .nav .btn { margin-left: 12px; }
 
         .nav-toggle {
             display: none;
-            flex-direction: column;
+            width: 44px;
+            height: 44px;
+            align-items: center;
             justify-content: center;
-            gap: 5px;
-            width: 32px;
-            height: 32px;
-            background: none;
-            border: none;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            color: var(--ink);
             cursor: pointer;
-            z-index: 1100;
         }
 
-        .nav-toggle span {
-            display: block;
+        .nav-toggle .bars-icon { position: relative; width: 18px; height: 12px; }
+
+        .nav-toggle .bars-icon span {
+            position: absolute;
+            left: 0;
             width: 100%;
             height: 2px;
-            background: var(--text);
             border-radius: 2px;
-            transition: 0.3s;
+            background: currentColor;
+            transition: transform .3s var(--ease-out), opacity .2s;
         }
 
-        .nav-toggle.active span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
+        .nav-toggle .bars-icon span:nth-child(1) { top: 0; }
+        .nav-toggle .bars-icon span:nth-child(2) { top: 5px; }
+        .nav-toggle .bars-icon span:nth-child(3) { top: 10px; }
 
-        .nav-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .nav-toggle.active span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
+        .nav-toggle[aria-expanded="true"] .bars-icon span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+        .nav-toggle[aria-expanded="true"] .bars-icon span:nth-child(2) { opacity: 0; }
+        .nav-toggle[aria-expanded="true"] .bars-icon span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
         /* ================= HERO ================= */
 
         .hero {
             position: relative;
-            height: 100vh;
+            isolation: isolate;
+            min-height: 100svh;
             display: flex;
             align-items: center;
-            padding: 0 8%;
-            background: var(--bg);
+            padding-block: calc(var(--header-h) + 40px) 72px;
             overflow: hidden;
         }
 
-        .hero-bg {
+        .hero-canvas {
             position: absolute;
             inset: 0;
-            z-index: 0;
-            background:
-                radial-gradient(circle at 30% 30%, var(--glow-1), transparent 40%),
-                radial-gradient(circle at 80% 20%, var(--glow-2), transparent 45%),
-                var(--bg);
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
         }
 
         .hero-grid {
-            position: absolute;
-            inset: -1px;
-            z-index: 1;
-            background-image:
-                repeating-linear-gradient(0deg, rgba(77,163,255,0.08) 0px, rgba(77,163,255,0.08) 1px, transparent 1px, transparent 48px),
-                repeating-linear-gradient(90deg, rgba(77,163,255,0.08) 0px, rgba(77,163,255,0.08) 1px, transparent 1px, transparent 48px);
-            mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
-            -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%);
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            gap: clamp(32px, 6vw, 88px);
+            align-items: center;
         }
 
-        .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(60px);
-            z-index: 1;
-            opacity: 0.55;
-            animation: drift 18s ease-in-out infinite;
+        .hero h1 {
+            font-size: clamp(2.35rem, 4.7vw, 4.25rem);
+            font-weight: 760;
+            font-stretch: 112%;
+            line-height: 1.02;
+            letter-spacing: -0.035em;
         }
 
-        .orb-1 {
-            width: 320px;
-            height: 320px;
-            top: 10%;
-            left: 55%;
-            background: radial-gradient(circle, var(--accent), transparent 70%);
-            animation-duration: 16s;
+        .hero h1 em { font-style: normal; color: var(--signal); }
+
+        .hero-lead {
+            margin-top: 24px;
+            max-width: 33em;
+            font-size: clamp(1.06rem, 1.35vw, 1.2rem);
+            color: var(--ink-2);
         }
 
-        .orb-2 {
-            width: 260px;
-            height: 260px;
-            top: 55%;
-            left: 5%;
-            background: radial-gradient(circle, var(--accent-2), transparent 70%);
-            animation-duration: 22s;
-            animation-delay: -6s;
+        .hero-actions {
+            margin-top: 36px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
         }
 
-        .orb-3 {
-            width: 200px;
-            height: 200px;
-            top: 5%;
-            left: 15%;
-            background: radial-gradient(circle, #123cff, transparent 70%);
-            animation-duration: 20s;
-            animation-delay: -3s;
-        }
-
-        @keyframes drift {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -20px) scale(1.08); }
-            66% { transform: translate(-25px, 25px) scale(0.95); }
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 620px;
-        }
-
-        .badge {
+        .status {
+            margin-top: 28px;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 8px 18px;
-            border-radius: 30px;
-            border: 1px solid var(--border);
-            background: rgba(77, 163, 255, 0.08);
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            margin-bottom: 24px;
+            gap: 10px;
+            font-size: .92rem;
+            color: var(--ink-3);
         }
 
-        .badge-dot {
+        .status-dot {
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: var(--accent-2);
-            box-shadow: 0 0 8px var(--accent-2);
-            animation: blink 2s ease-in-out infinite;
+            background: var(--ok);
+            box-shadow: 0 0 0 4px var(--ok-soft);
+            animation: blink 2.4s ease-in-out infinite;
         }
 
         @keyframes blink {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+            50% { opacity: .35; }
         }
 
-        .hero h1 {
-            font-size: 54px;
-            line-height: 1.1;
-            margin-bottom: 25px;
+        /* ---------- Demo: analista IA ---------- */
+
+        .demo {
+            position: relative;
+            justify-self: end;
+            width: 100%;
+            max-width: 520px;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
         }
 
-        .hero h1 span {
-            color: var(--accent);
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            line-height: 1.6;
-        }
-
-        .buttons a {
-            display: inline-block;
-            padding: 14px 34px;
-            border-radius: 30px;
-            text-decoration: none;
-            margin-right: 15px;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .btn-primary {
-            background: linear-gradient(90deg, #2f7bff, var(--accent-2));
-            color: #000;
-        }
-
-        .btn-primary:hover {
-            opacity: 0.85;
-        }
-
-        .btn-secondary {
-            border: 1px solid var(--accent);
-            color: var(--accent);
-        }
-
-        .btn-secondary:hover {
-            background: var(--accent);
-            color: #000;
-        }
-
-        /* ================= SECTIONS ================= */
-
-        section {
-            padding: 110px 8%;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 38px;
-            margin-bottom: 70px;
-        }
-
-        .section-title span {
-            color: var(--accent);
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
-            gap: 35px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            padding: 40px 30px;
-            border-radius: 18px;
-            border: 1px solid var(--border);
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: var(--accent);
-            box-shadow: 0 0 25px #4da3f744;
-        }
-
-        .card-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
+        .demo-port {
+            position: absolute;
+            left: -8px;
+            top: 45%;
+            width: 16px;
+            height: 16px;
             border-radius: 50%;
-            background: rgba(77, 163, 255, 0.1);
-            border: 1px solid var(--border);
-            font-size: 22px;
-            margin-bottom: 18px;
+            background: #fff;
+            border: 2px solid var(--signal);
         }
 
-        .card h3 {
-            margin-bottom: 18px;
-            color: var(--accent);
+        .demo-port::after {
+            content: "";
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1px solid var(--signal);
+            opacity: 0;
+            animation: ingest 2.8s var(--ease-out) infinite;
         }
 
-        .card p {
-            color: var(--text-muted);
-            line-height: 1.6;
+        @keyframes ingest {
+            0% { transform: scale(.4); opacity: .7; }
+            100% { transform: scale(1.6); opacity: 0; }
         }
 
-        /* ================= SHARED TEXT BLOCKS ================= */
-
-        .lead-text {
-            max-width: 780px;
-            margin: 0 auto 60px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 18px;
-            line-height: 1.7;
-        }
-
-        /* ================= ABOUT / ENFOQUE ================= */
-
-        .approach-heading {
-            font-size: 24px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .approach-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            max-width: 980px;
-            margin: 0 auto 60px;
-        }
-
-        .approach-item {
+        .demo-head {
             display: flex;
-            gap: 18px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .demo-id { display: flex; align-items: center; gap: 12px; }
+
+        .demo-mark {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: var(--signal-soft);
+            color: var(--signal);
+        }
+
+        .demo-mark .icon { width: 22px; height: 22px; }
+
+        .demo-name { font-weight: 650; font-size: 1rem; line-height: 1.25; }
+        .demo-sub { font-size: .8rem; color: var(--ink-3); line-height: 1.35; }
+
+        .demo-toggle {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--line);
+            border-radius: 50%;
+            background: #fff;
+            color: var(--ink-2);
+            cursor: pointer;
+            transition: border-color .2s, color .2s;
+        }
+
+        .demo-toggle:hover { border-color: var(--ink-2); color: var(--ink); }
+        .demo-toggle .icon { width: 18px; height: 18px; }
+        .demo-toggle .i-play { display: none; }
+        .demo-toggle[aria-pressed="true"] .i-pause { display: none; }
+        .demo-toggle[aria-pressed="true"] .i-play { display: block; }
+
+        .stages {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .stages li {
+            padding: 7px 4px;
+            border-radius: 8px;
+            background: var(--surface);
+            color: var(--ink-3);
+            font-size: .78rem;
+            font-weight: 600;
+            text-align: center;
+            transition: color .3s, background-color .3s;
+        }
+
+        .stages li.is-done { background: var(--signal-soft); color: var(--signal); }
+        .stages li.is-active { background: var(--signal); color: #fff; }
+
+        .row-user {
+            display: flex;
+            justify-content: flex-end;
+            min-height: 4.1rem;
             align-items: flex-start;
         }
 
-        .approach-item .card-icon {
-            flex-shrink: 0;
-            margin-bottom: 0;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--accent);
+        .msg-user {
+            max-width: 88%;
+            padding: 10px 14px;
+            border-radius: 14px 14px 4px 14px;
+            background: var(--ink);
+            color: #fff;
+            font-size: .95rem;
+            line-height: 1.45;
         }
 
-        .approach-item h4 {
-            color: var(--text);
-            font-size: 17px;
-            margin-bottom: 8px;
+        .msg-user .cursor {
+            display: none;
+            width: 2px;
+            height: 1.05em;
+            margin-left: 2px;
+            vertical-align: -0.15em;
+            background: #fff;
+            animation: caret 1s steps(1) infinite;
         }
 
-        .approach-item p {
-            color: var(--text-muted);
-            line-height: 1.6;
-            font-size: 15px;
-        }
+        .msg-user.is-typing .cursor { display: inline-block; }
 
-        .highlight-box {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 28px 40px;
-            text-align: center;
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            background: rgba(77, 163, 255, 0.06);
-        }
+        @keyframes caret { 50% { opacity: 0; } }
 
-        .highlight-box p {
-            color: var(--text);
-            font-size: 19px;
-            font-weight: 600;
-            line-height: 1.5;
-        }
-
-        .highlight-box p span {
-            color: var(--accent);
-        }
-
-        /* ================= PROCESS / TIMELINE ================= */
-
-        .timeline {
+        .msg-ai {
             position: relative;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 40px;
-            margin-bottom: 60px;
+            margin-top: 10px;
+            min-height: 5.4em;
+            color: var(--ink-2);
+            font-size: .95rem;
+            line-height: 1.55;
         }
 
-        .timeline::before {
-            content: '';
+        .typing {
             position: absolute;
-            top: 24px;
-            left: 12.5%;
-            right: 12.5%;
-            height: 1px;
-            background: var(--border);
+            top: 6px;
+            left: 0;
+            display: none;
+            gap: 5px;
         }
 
-        .timeline-step {
-            position: relative;
-            z-index: 1;
+        .typing.is-on { display: inline-flex; }
+
+        .typing span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--ink-3);
+            animation: dot 1.1s ease-in-out infinite;
         }
 
-        .timeline-step .card-icon {
-            background: var(--card-bg);
-            font-weight: 700;
+        .typing span:nth-child(2) { animation-delay: .15s; }
+        .typing span:nth-child(3) { animation-delay: .3s; }
+
+        @keyframes dot {
+            0%, 80%, 100% { transform: translateY(0); opacity: .35; }
+            40% { transform: translateY(-4px); opacity: 1; }
         }
 
-        .timeline-step h4 {
-            color: var(--accent);
-            font-size: 17px;
+        .chart {
+            margin-top: 12px;
+            padding: 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            opacity: .55;
+            transition: opacity .4s;
+        }
+
+        .chart.is-on { opacity: 1; }
+
+        .chart-title {
+            margin-bottom: 10px;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--ink-2);
+        }
+
+        .bars {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 8px;
+        }
+
+        .bar {
+            display: grid;
+            grid-template-columns: 76px 1fr 56px;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: .76rem;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-3);
+        }
+
+        .bar.is-hi { color: var(--ink); }
+
+        .bar-track {
+            height: 8px;
+            border-radius: 99px;
+            background: var(--surface);
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            display: block;
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: var(--line-strong);
+            transition: width 1s var(--ease-out);
+            transition-delay: var(--d, 0s);
+        }
+
+        .chart.is-on .bar-fill { width: var(--v); }
+        .bar.is-hi .bar-fill { background: var(--signal); }
+        .bar-value { text-align: right; }
+
+        .action {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: var(--surface);
+            color: var(--ink-3);
+            font-size: .88rem;
+            font-weight: 600;
+            line-height: 1.35;
+            transition: background-color .4s, color .4s;
+        }
+
+        .action.is-on { background: var(--ok-soft); color: var(--ok); }
+        .action .icon { width: 18px; height: 18px; stroke-width: 2; opacity: .35; transition: opacity .4s; }
+        .action.is-on .icon { opacity: 1; }
+
+        /* ================= SECTIONS ================= */
+
+        .section { padding-block: clamp(80px, 11vw, 144px); }
+
+        .section h2 { font-size: clamp(2.1rem, 3.8vw, 3.2rem); }
+
+        .section-lead {
+            color: var(--ink-2);
+            font-size: clamp(1.06rem, 1.3vw, 1.18rem);
+            line-height: 1.65;
+            max-width: 38em;
+        }
+
+        .section-head {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 24px 64px;
+            align-items: end;
+        }
+
+        /* ---------- Servicios ---------- */
+
+        .services {
+            border-top: 1px solid var(--line);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+            gap: 48px 64px;
+            align-items: start;
+        }
+
+        .services-grid > h2 {
+            position: sticky;
+            top: calc(var(--header-h) + 40px);
+        }
+
+        .service-list { list-style: none; padding: 0; }
+
+        .service {
+            display: grid;
+            grid-template-columns: 48px minmax(0, 1fr);
+            gap: 20px;
+            padding-block: 32px;
+            border-top: 1px solid var(--line);
+        }
+
+        .service:first-child { border-top: 0; padding-top: 0; }
+
+        .service .icon {
+            width: 40px;
+            height: 40px;
+            stroke-width: 1.4;
+            color: var(--signal);
+        }
+
+        .service h3 {
+            font-size: clamp(1.3rem, 1.9vw, 1.6rem);
             margin-bottom: 10px;
         }
 
-        .timeline-step p {
-            color: var(--text-muted);
-            line-height: 1.6;
-            font-size: 15px;
+        .service p {
+            max-width: 58ch;
+            color: var(--ink-2);
         }
 
-        .process-quote {
-            max-width: 640px;
-            margin: 0 auto;
+        /* ---------- Sobre / Enfoque ---------- */
+
+        .about { border-top: 1px solid var(--line); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 48px 72px;
+            align-items: start;
+        }
+
+        .about-intro .section-lead { margin-top: 24px; }
+
+        .approach-title {
+            font-size: 1.15rem;
+            font-stretch: 100%;
+            font-weight: 650;
+            letter-spacing: 0;
+            margin-bottom: 24px;
+            color: var(--ink);
+        }
+
+        .approach-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0 40px;
+        }
+
+        .approach-list li {
+            padding-block: 24px;
+            border-top: 1px solid var(--line-strong);
+        }
+
+        .approach-list .icon { color: var(--signal); margin-bottom: 14px; }
+
+        .approach-list h4 {
+            font-size: 1.12rem;
+            font-stretch: 104%;
+            margin-bottom: 6px;
+        }
+
+        .approach-list p { color: var(--ink-2); font-size: .98rem; }
+
+        .statement {
+            margin-top: clamp(64px, 8vw, 112px);
+            max-width: 24ch;
+            font-size: clamp(1.75rem, 3.6vw, 3rem);
+            font-weight: 640;
+            font-stretch: 108%;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            text-wrap: balance;
+        }
+
+        .statement em { font-style: normal; color: var(--signal); }
+
+        /* ---------- Proceso ---------- */
+
+        .track {
+            position: relative;
+            list-style: none;
+            padding: 0;
+            margin-top: clamp(56px, 7vw, 88px);
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 40px 32px;
+        }
+
+        .track::before,
+        .track::after {
+            content: "";
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            right: 0;
+            height: 2px;
+            border-radius: 2px;
+        }
+
+        .track::before { background: var(--line); }
+
+        .track::after {
+            background: var(--signal);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 2.2s var(--ease-out);
+        }
+
+        .track.is-live::after { transform: scaleX(1); }
+
+        .track-step { position: relative; padding-top: 72px; }
+
+        .track-node {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 2px solid var(--line-strong);
+            background: #fff;
+            color: var(--ink-2);
+            font-family: var(--mono);
+            font-size: .85rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+            transition: background-color .4s, border-color .4s, color .4s;
+        }
+
+        .track.is-live .track-node { background: var(--signal); border-color: var(--signal); color: #fff; }
+        .track.is-live .track-step:nth-child(2) .track-node { transition-delay: .45s; }
+        .track.is-live .track-step:nth-child(3) .track-node { transition-delay: .9s; }
+        .track.is-live .track-step:nth-child(4) .track-node { transition-delay: 1.35s; }
+
+        .track-step h3 {
+            font-size: 1.2rem;
+            font-stretch: 104%;
+            margin-bottom: 10px;
+        }
+
+        .track-step p { color: var(--ink-2); font-size: .98rem; }
+
+        .quote {
+            margin: clamp(64px, 8vw, 104px) auto 0;
+            max-width: 30ch;
             text-align: center;
-            font-size: 20px;
-            font-style: italic;
-            color: var(--text);
-            line-height: 1.6;
+            font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+            font-weight: 560;
+            font-stretch: 104%;
+            line-height: 1.3;
+            letter-spacing: -0.015em;
+            text-wrap: balance;
         }
 
-        footer {
-            text-align: center;
-            padding: 35px;
-            background: var(--bg-deep);
-            color: var(--text-faint);
-            font-size: 14px;
+        .quote::before,
+        .quote::after { color: var(--signal); }
+        .quote::before { content: "“"; }
+        .quote::after { content: "”"; }
+
+        /* ---------- Contacto ---------- */
+
+        .contact { padding-top: 0; }
+
+        .contact-panel {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+            gap: 40px 64px;
+            align-items: center;
+            padding: clamp(32px, 6vw, 72px);
+            border: 1px solid var(--line);
+            border-radius: 28px;
+            background: var(--tint);
         }
 
-        /* ================= SCROLL REVEAL ================= */
+        .contact-panel .section-lead { margin-top: 20px; }
+        .contact-panel .btn { margin-top: 32px; }
 
-        .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
+        .contact-list {
+            position: relative;
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 20px;
         }
 
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: clamp(1.15rem, 2.1vw, 1.6rem);
+            font-weight: 620;
+            font-stretch: 106%;
+            letter-spacing: -0.01em;
+        }
+
+        .contact-list .icon {
+            width: 28px;
+            height: 28px;
+            color: var(--signal);
+        }
+
+        .contact-list a {
+            text-decoration: underline;
+            text-decoration-color: var(--line-strong);
+            transition: color .2s, text-decoration-color .2s;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-list a:hover { color: var(--signal); text-decoration-color: currentColor; }
+
+        .contact-flow {
+            position: absolute;
+            right: -40px;
+            bottom: -30px;
+            width: 420px;
+            height: auto;
+            color: var(--signal);
+            opacity: .18;
+            pointer-events: none;
+        }
+
+        /* ---------- Footer ---------- */
+
+        .site-footer {
+            border-top: 1px solid var(--line);
+            padding-block: 28px;
+            color: var(--ink-3);
+            font-size: .92rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 24px;
+        }
+
+        .site-footer .brand-word { color: var(--ink); font-size: .95rem; }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1024px) {
+            .services-grid,
+            .about-grid { grid-template-columns: 1fr; }
+            .services-grid > h2 { position: static; }
+            .track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .track::before, .track::after { display: none; }
+        }
+
+        @media (max-width: 900px) {
+            .hero { min-height: auto; padding-block: calc(var(--header-h) + 40px) 64px; }
+            .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+            .demo { justify-self: stretch; max-width: none; }
+            .demo-port { left: 50%; top: -8px; transform: translateX(-50%); }
+            .section-head { grid-template-columns: 1fr; }
+            .contact-panel { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 860px) {
+            .nav-toggle { display: inline-flex; }
+
+            .nav {
+                position: absolute;
+                top: var(--header-h);
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px var(--gutter) 24px;
+                background: #fff;
+                border-bottom: 1px solid var(--line);
+                box-shadow: 0 24px 40px -28px rgba(18, 34, 110, .35);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-8px);
+                transition: opacity .2s, transform .3s var(--ease-out), visibility 0s linear .3s;
+            }
+
+            .nav.is-open {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                transition: opacity .2s, transform .3s var(--ease-out);
+            }
+
+            .nav a:not(.btn) {
+                padding: 16px 4px;
+                border-radius: 0;
+                border-bottom: 1px solid var(--line);
+                font-size: 1.1rem;
+            }
+
+            .nav a:not(.btn):hover { background: transparent; }
+            .nav .btn { margin: 20px 0 0; }
+        }
+
+        @media (max-width: 640px) {
+            .track { grid-template-columns: 1fr; gap: 36px; }
+            .track-step { padding-top: 0; padding-left: 68px; min-height: 46px; }
+            .approach-list { grid-template-columns: 1fr; }
+            .service { grid-template-columns: 1fr; gap: 14px; }
+            .msg-ai { min-height: 8.4em; }
+            .bar { grid-template-columns: 70px 1fr 48px; gap: 8px; }
+            .demo { padding: 16px; }
+            .hero-actions .btn { flex: 1 1 auto; }
+            .contact-flow { width: 300px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .orb, .badge-dot {
-                animation: none !important;
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                transition-delay: 0s !important;
             }
-            .reveal {
-                opacity: 1 !important;
-                transform: none !important;
-                transition: none !important;
-            }
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-        @media(max-width: 768px){
-            .hero h1 {
-                font-size: 38px;
-            }
-
-            .nav-toggle {
-                display: flex;
-            }
-
-            nav {
-                position: fixed;
-                top: 0;
-                right: 0;
-                height: 100vh;
-                width: 100%;
-                max-width: 320px;
-                background: rgba(5, 11, 22, 0.98);
-                backdrop-filter: blur(10px);
-                border-left: 1px solid var(--border);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 32px;
-                transform: translateX(100%);
-                transition: transform 0.35s ease;
-            }
-
-            nav.nav-open {
-                transform: translateX(0);
-            }
-
-            nav a {
-                margin-left: 0;
-                font-size: 20px;
-            }
-
-            .timeline {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-
-            .timeline::before {
-                display: none;
-            }
-
-            .approach-grid {
-                grid-template-columns: 1fr;
-            }
+            .demo-port::after { display: none; }
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">
-        <img src="Images/TELYON.png" alt="TELYON Logo" class="logo-img">
-        <div class="logo-text">TELYON</div>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<!-- Iconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 24 24"><path d="M3 5.5 11 12M3 12h8M3 18.5 11 12"/><circle cx="16" cy="12" r="4.2"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7.5 13.5v-3M11.5 13.5V8M15.5 13.5V10.5"/><path d="M8.5 20.5h7"/></symbol>
+    <symbol id="i-talent" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.2"/><path d="M3.5 19.5c.9-3.3 3.2-5.2 6-5.2s5.1 1.9 6 5.2"/><path d="M18.5 4v5M16 6.5h5"/></symbol>
+    <symbol id="i-lake" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-13.7 5.6"/><path d="M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 3v4h-4"/><path d="M6 21v-4h4"/><path d="m12.7 8.5-2.2 3.7h3l-2.2 3.6"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 20h18"/><path d="m5 16 4-5 4 3 5.5-7.5"/><circle cx="19.5" cy="5.5" r="1.5"/></symbol>
+    <symbol id="i-team" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8.5 7h7M7.3 9.2l3.4 5.6M16.7 9.2l-3.4 5.6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+</svg>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="TELYON, ir al inicio">
+            <img src="Images/TELYON.png" alt="" width="36" height="36" onerror="this.remove()">
+            <span class="brand-word">TELYON</span>
+        </a>
+
+        <nav class="nav" id="mainNav" aria-label="Principal">
+            <a href="#services">Servicios</a>
+            <a href="#about">Nosotros</a>
+            <a href="#process">Cómo trabajamos</a>
+            <a class="btn btn-primary btn-sm" href="#contact">Contáctanos</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+            <span class="bars-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
     </div>
-
-    <nav id="mainNav">
-        <a href="#services">Servicios</a>
-        <a href="#about">Nosotros</a>
-        <a href="#process">Cómo trabajamos</a>
-        <a href="#contact">Contacto</a>
-    </nav>
-
-    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
-        <span></span>
-        <span></span>
-        <span></span>
-    </button>
 </header>
 
-<section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+<main id="main">
 
-    <div class="hero-content">
-        <span class="badge"><span class="badge-dot"></span> Startup en lanzamiento</span>
-        <h1>Transformo datos en <span>decisiones inteligentes</span></h1>
-        <p>
-            Analytics, Business Intelligence y Automatización para empresas que buscan
-            eficiencia, escalabilidad y ventaja competitiva basada en datos.
-        </p>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+        <canvas class="hero-canvas" aria-hidden="true"></canvas>
 
-        <div class="buttons">
-            <a href="#services" class="btn-primary">Nuestros servicios</a>
-            <a href="#contact" class="btn-secondary">Contáctanos</a>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <h1 id="hero-title">Transformamos datos en <em>decisiones inteligentes</em></h1>
+                <p class="hero-lead">
+                    Analytics, Business Intelligence y Automatización para empresas que buscan
+                    eficiencia, escalabilidad y ventaja competitiva basada en datos.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Contáctanos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <a href="#services" class="btn btn-ghost">Nuestros servicios</a>
+                </div>
+
+                <p class="status"><span class="status-dot" aria-hidden="true"></span> Startup en lanzamiento · Lima, Perú</p>
+            </div>
+
+            <figure class="demo" aria-labelledby="demo-title" aria-describedby="demo-desc">
+                <span class="demo-port" aria-hidden="true"></span>
+
+                <div class="demo-head">
+                    <div class="demo-id">
+                        <span class="demo-mark" aria-hidden="true"><svg class="icon"><use href="#i-mark"/></svg></span>
+                        <div>
+                            <p class="demo-name" id="demo-title">Analista IA de TELYON</p>
+                            <p class="demo-sub">Demo ilustrativa · datos ficticios</p>
+                        </div>
+                    </div>
+                    <button class="demo-toggle" type="button" aria-pressed="false" aria-label="Pausar demostración">
+                        <svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+                        <svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg>
+                    </button>
+                </div>
+
+                <p class="sr-only" id="demo-desc">
+                    Ejemplo animado: el analista recibe una pregunta de negocio, analiza los datos,
+                    explica la causa con un gráfico y deja creada una automatización.
+                </p>
+
+                <div aria-hidden="true">
+                    <ol class="stages">
+                        <li class="is-done">Datos</li>
+                        <li class="is-done">Análisis</li>
+                        <li class="is-done">Predicción</li>
+                        <li class="is-done">Acción</li>
+                    </ol>
+
+                    <div class="row-user">
+                        <p class="msg-user"><span class="q">¿Por qué bajó el margen en marzo?</span><span class="cursor"></span></p>
+                    </div>
+
+                    <div class="msg-ai">
+                        <span class="typing"><span></span><span></span><span></span></span>
+                        <p class="answer">El 68% de la caída se concentra en 3 rutas de Lima Norte por sobrecostos de flete. Consolidar envíos los martes y jueves recupera parte del margen.</p>
+                    </div>
+
+                    <div class="chart is-on">
+                        <p class="chart-title">Sobrecosto de flete por ruta</p>
+                        <ul class="bars">
+                            <li class="bar is-hi"><span>Norte A</span><span class="bar-track"><span class="bar-fill" style="--v:92%"></span></span><span class="bar-value">+18%</span></li>
+                            <li class="bar is-hi"><span>Norte B</span><span class="bar-track"><span class="bar-fill" style="--v:78%"></span></span><span class="bar-value">+15%</span></li>
+                            <li class="bar is-hi"><span>Norte C</span><span class="bar-track"><span class="bar-fill" style="--v:66%"></span></span><span class="bar-value">+13%</span></li>
+                            <li class="bar"><span>Centro</span><span class="bar-track"><span class="bar-fill" style="--v:30%"></span></span><span class="bar-value">+6%</span></li>
+                            <li class="bar"><span>Sur</span><span class="bar-track"><span class="bar-fill" style="--v:16%"></span></span><span class="bar-value">+3%</span></li>
+                        </ul>
+                    </div>
+
+                    <p class="action is-on"><svg class="icon"><use href="#i-check"/></svg><span class="action-text">Alerta semanal de margen por ruta activada</span></p>
+                </div>
+            </figure>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="services">
-    <h2 class="section-title reveal">Nuestros <span>Servicios</span></h2>
+    <!-- ================= SERVICIOS ================= -->
+    <section id="services" class="section services" aria-labelledby="services-title">
+        <div class="container services-grid">
+            <h2 id="services-title">Nuestros <span class="hl">servicios</span></h2>
 
-    <div class="cards">
-        <div class="card reveal">
-            <div class="card-icon">🎯</div>
-            <h3>Experiencia & Transformación Digital</h3>
-            <p>Dashboards ejecutivos, analítica avanzada y gobierno de datos para mejorar cada etapa de la experiencia digital de tus clientes.</p>
+            <ul class="service-list">
+                <li class="service">
+                    <svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg>
+                    <div>
+                        <h3>Experiencia &amp; Transformación Digital</h3>
+                        <p>Dashboards ejecutivos, analítica avanzada y gobierno de datos para mejorar cada etapa de la experiencia digital de tus clientes.</p>
+                    </div>
+                </li>
+                <li class="service">
+                    <svg class="icon" aria-hidden="true"><use href="#i-talent"/></svg>
+                    <div>
+                        <h3>Talento &amp; Habilitación Digital</h3>
+                        <p>Formación, adopción y acompañamiento para que tu equipo aproveche cloud, datos e IA en su día a día.</p>
+                    </div>
+                </li>
+                <li class="service">
+                    <svg class="icon" aria-hidden="true"><use href="#i-lake"/></svg>
+                    <div>
+                        <h3>Ecosistema Tecnológico &amp; Soluciones</h3>
+                        <p>Arquitectura cloud, Data Lake, integración de APIs y las mejores herramientas para tu stack tecnológico.</p>
+                    </div>
+                </li>
+                <li class="service">
+                    <svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg>
+                    <div>
+                        <h3>Operación Inteligente &amp; Automatización</h3>
+                        <p>ETL, automatización de procesos y modelos de IA que reducen el trabajo manual y aceleran resultados.</p>
+                    </div>
+                </li>
+            </ul>
         </div>
+    </section>
 
-        <div class="card reveal">
-            <div class="card-icon">🎓</div>
-            <h3>Talento & Habilitación Digital</h3>
-            <p>Formación, adopción y acompañamiento para que tu equipo aproveche cloud, datos e IA en su día a día.</p>
+    <!-- ================= SOBRE ================= -->
+    <section id="about" class="section about" aria-labelledby="about-title">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-intro">
+                    <h2 id="about-title">Sobre <span class="hl">TELYON</span></h2>
+                    <p class="section-lead">
+                        Ayudamos a las organizaciones a crecer y competir en entornos digitales exigentes,
+                        transformando la tecnología en un habilitador real del negocio.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="approach-title">Nuestro enfoque</h3>
+                    <ul class="approach-list">
+                        <li>
+                            <svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg>
+                            <h4>Modelo data-driven</h4>
+                            <p>Análisis de métricas operativas y de negocio para la toma de decisiones tecnológicas.</p>
+                        </li>
+                        <li>
+                            <svg class="icon" aria-hidden="true"><use href="#i-team"/></svg>
+                            <h4>Especialistas multidisciplinarios</h4>
+                            <p>Experiencia en cloud, seguridad, workplace moderno y gestión de servicios TI.</p>
+                        </li>
+                        <li>
+                            <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>
+                            <h4>Arquitecturas flexibles y escalables</h4>
+                            <p>Soluciones alineadas a estándares y a la evolución tecnológica de tu negocio.</p>
+                        </li>
+                        <li>
+                            <svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>
+                            <h4>Acompañamiento end-to-end</h4>
+                            <p>Assessment, diseño, despliegue, adopción, gobierno y mejora continua.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="statement">Reducimos la <em>complejidad operativa</em> mientras incrementamos control y eficiencia.</p>
         </div>
+    </section>
 
-        <div class="card reveal">
-            <div class="card-icon">🧩</div>
-            <h3>Ecosistema Tecnológico & Soluciones</h3>
-            <p>Arquitectura cloud, Data Lake, integración de APIs y las mejores herramientas para tu stack tecnológico.</p>
+    <!-- ================= PROCESO ================= -->
+    <section id="process" class="section" aria-labelledby="process-title">
+        <div class="container">
+            <div class="section-head">
+                <h2 id="process-title">Cómo <span class="hl">trabajamos</span></h2>
+                <p class="section-lead">
+                    Acompañamos a nuestros clientes de principio a fin para transformar su negocio
+                    con tecnología, conocimiento y ejecución real.
+                </p>
+            </div>
+
+            <ol class="track">
+                <li class="track-step">
+                    <span class="track-node" aria-hidden="true">01</span>
+                    <h3>Entendemos tu negocio</h3>
+                    <p>Comprendemos tus objetivos estratégicos y desafíos operativos para identificar dónde la tecnología genera valor real.</p>
+                </li>
+                <li class="track-step">
+                    <span class="track-node" aria-hidden="true">02</span>
+                    <h3>Diseñamos la solución</h3>
+                    <p>Transformamos necesidades en soluciones simples y escalables, con un roadmap claro orientado a resultados.</p>
+                </li>
+                <li class="track-step">
+                    <span class="track-node" aria-hidden="true">03</span>
+                    <h3>Implementamos contigo</h3>
+                    <p>Ejecutamos de forma ágil y colaborativa, reduciendo riesgos y transfiriendo conocimiento a tu equipo.</p>
+                </li>
+                <li class="track-step">
+                    <span class="track-node" aria-hidden="true">04</span>
+                    <h3>Optimizamos y evolucionamos</h3>
+                    <p>Medimos y mejoramos continuamente para maximizar el valor generado con cada solución.</p>
+                </li>
+            </ol>
+
+            <p class="quote">Combinamos agilidad, experiencia y ejecución para convertir la tecnología en resultados tangibles.</p>
         </div>
+    </section>
 
-        <div class="card reveal">
-            <div class="card-icon">⚙</div>
-            <h3>Operación Inteligente & Automatización</h3>
-            <p>ETL, automatización de procesos y modelos de IA que reducen el trabajo manual y aceleran resultados.</p>
-        </div>
-    </div>
-</section>
+    <!-- ================= CONTACTO ================= -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+        <div class="container">
+            <div class="contact-panel">
+                <svg class="contact-flow" viewBox="0 0 420 260" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M0 20 C160 20 240 150 400 150"/>
+                    <path d="M0 60 C160 60 240 150 400 150"/>
+                    <path d="M0 100 C160 100 240 150 400 150"/>
+                    <path d="M0 140 C160 140 240 150 400 150"/>
+                    <path d="M0 180 C160 180 240 150 400 150"/>
+                    <path d="M0 220 C160 220 240 150 400 150"/>
+                    <path d="M0 260 C160 260 240 150 400 150"/>
+                    <circle cx="400" cy="150" r="9" stroke-width="2"/>
+                </svg>
 
-<section id="about">
-    <h2 class="section-title reveal">Sobre <span>TELYON</span></h2>
-    <p class="lead-text reveal">
-        Ayudamos a las organizaciones a crecer y competir en entornos digitales exigentes,
-        transformando la tecnología en un habilitador real del negocio.
-    </p>
+                <div>
+                    <h2 id="contact-title">Contacto</h2>
+                    <p class="section-lead">Cuéntanos qué decisión quieres tomar con tus datos.</p>
+                    <a class="btn btn-primary" href="mailto:ventas@telyon.pe">Escríbenos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
 
-    <h3 class="approach-heading reveal">Nuestro enfoque</h3>
-    <div class="approach-grid">
-        <div class="approach-item reveal">
-            <div class="card-icon">01</div>
-            <div>
-                <h4>Modelo data-driven</h4>
-                <p>Análisis de métricas operativas y de negocio para la toma de decisiones tecnológicas.</p>
+                <ul class="contact-list">
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:ventas@telyon.pe">ventas@telyon.pe</a></li>
+                    <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Lima, Perú</span></li>
+                </ul>
             </div>
         </div>
+    </section>
 
-        <div class="approach-item reveal">
-            <div class="card-icon">02</div>
-            <div>
-                <h4>Especialistas multidisciplinarios</h4>
-                <p>Experiencia en cloud, seguridad, workplace moderno y gestión de servicios TI.</p>
-            </div>
-        </div>
+</main>
 
-        <div class="approach-item reveal">
-            <div class="card-icon">03</div>
-            <div>
-                <h4>Arquitecturas flexibles y escalables</h4>
-                <p>Soluciones alineadas a estándares y a la evolución tecnológica de tu negocio.</p>
-            </div>
-        </div>
-
-        <div class="approach-item reveal">
-            <div class="card-icon">04</div>
-            <div>
-                <h4>Acompañamiento end-to-end</h4>
-                <p>Assessment, diseño, despliegue, adopción, gobierno y mejora continua.</p>
-            </div>
-        </div>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span class="brand-word">TELYON</span>
+        <p>© 2026 TELYON - Data • Analytics • Automation</p>
     </div>
-
-    <div class="highlight-box reveal">
-        <p>Reducimos la <span>complejidad operativa</span> mientras incrementamos control y eficiencia.</p>
-    </div>
-</section>
-
-<section id="process">
-    <h2 class="section-title reveal">Cómo <span>trabajamos</span></h2>
-    <p class="lead-text reveal">
-        Acompañamos a nuestros clientes de principio a fin para transformar su negocio
-        con tecnología, conocimiento y ejecución real.
-    </p>
-
-    <div class="timeline">
-        <div class="timeline-step reveal">
-            <div class="card-icon">01</div>
-            <h4>Entendemos tu negocio</h4>
-            <p>Comprendemos tus objetivos estratégicos y desafíos operativos para identificar dónde la tecnología genera valor real.</p>
-        </div>
-
-        <div class="timeline-step reveal">
-            <div class="card-icon">02</div>
-            <h4>Diseñamos la solución</h4>
-            <p>Transformamos necesidades en soluciones simples y escalables, con un roadmap claro orientado a resultados.</p>
-        </div>
-
-        <div class="timeline-step reveal">
-            <div class="card-icon">03</div>
-            <h4>Implementamos contigo</h4>
-            <p>Ejecutamos de forma ágil y colaborativa, reduciendo riesgos y transfiriendo conocimiento a tu equipo.</p>
-        </div>
-
-        <div class="timeline-step reveal">
-            <div class="card-icon">04</div>
-            <h4>Optimizamos y evolucionamos</h4>
-            <p>Medimos y mejoramos continuamente para maximizar el valor generado con cada solución.</p>
-        </div>
-    </div>
-
-    <p class="process-quote reveal">
-        "Combinamos agilidad, experiencia y ejecución para convertir la tecnología en resultados tangibles."
-    </p>
-</section>
-
-<section id="contact">
-    <h2 class="section-title reveal">Contacto</h2>
-    <p class="reveal" style="text-align:center;color:var(--text-muted);font-size:18px">
-        📧 ventas@telyon.pe <br><br>
-        📍 Lima, Perú
-    </p>
-</section>
-
-<footer>
-    © 2026 TELYON - Data • Analytics • Automation
 </footer>
 
 <script>
-    // Mobile nav toggle
+(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Header al hacer scroll ---------- */
+    const header = document.querySelector('.site-header');
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ---------- Menú móvil ---------- */
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
 
-    navToggle.addEventListener('click', () => {
-        const isOpen = mainNav.classList.toggle('nav-open');
-        navToggle.classList.toggle('active', isOpen);
-        navToggle.setAttribute('aria-expanded', isOpen);
-    });
+    const setNav = (open) => {
+        mainNav.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
 
-    mainNav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            mainNav.classList.remove('nav-open');
-            navToggle.classList.remove('active');
-            navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.addEventListener('click', () => setNav(navToggle.getAttribute('aria-expanded') !== 'true'));
+    mainNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNav(false)));
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mainNav.classList.contains('is-open')) {
+            setNav(false);
+            navToggle.focus();
+        }
+    });
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) setNav(false); });
+
+    /* ---------- Flujo de datos del hero (canvas) ---------- */
+    const hero = document.querySelector('.hero');
+    const canvas = document.querySelector('.hero-canvas');
+    const card = document.querySelector('.demo');
+    const copy = document.querySelector('.hero-copy');
+    const ctx = canvas.getContext && canvas.getContext('2d');
+
+    if (ctx) {
+        const GREY = [124, 136, 160];
+        const BLUE = [29, 63, 255];
+        const CYAN = [0, 163, 196];
+        let W = 0, H = 0, L = 1;
+        let S = { x: 0, y: 0 }, F = { x: 0, y: 0 };
+        let ax = 1, ay = 0, px = 0, py = 1;
+        let textBox = null;
+        let particles = [];
+        let raf = 0, inView = true;
+        const pointer = { x: -9999, y: -9999 };
+
+        const smooth = (a, b, x) => {
+            const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+            return t * t * (3 - 2 * t);
+        };
+        const mix = (a, b, k) => [
+            Math.round(a[0] + (b[0] - a[0]) * k),
+            Math.round(a[1] + (b[1] - a[1]) * k),
+            Math.round(a[2] + (b[2] - a[2]) * k)
+        ];
+        const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
+
+        const spawn = (u, spread) => ({
+            u,
+            spread,
+            v0: (Math.random() * 2 - 1) * spread,
+            sp: 0.35 + Math.random() * 0.75,
+            ph: Math.random() * Math.PI * 2,
+            hue: Math.random() < 0.3 ? CYAN : BLUE,
+            size: 0.8 + Math.random() * 1.1
         });
-    });
 
-    // Scroll reveal
-    const revealEls = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, i) => {
-            if (entry.isIntersecting) {
-                setTimeout(() => entry.target.classList.add('is-visible'), i * 80);
-                observer.unobserve(entry.target);
+        const layout = () => {
+            const r = hero.getBoundingClientRect();
+            const c = card.getBoundingClientRect();
+            const t = copy.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            W = r.width;
+            H = r.height;
+            canvas.width = Math.round(W * dpr);
+            canvas.height = Math.round(H * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const ox = c.left - r.left;
+            const oy = c.top - r.top;
+            const wide = W >= 900;
+
+            if (wide) {
+                F = { x: ox, y: oy + c.height * 0.45 };
+                S = { x: -40, y: F.y };
+            } else {
+                F = { x: ox + c.width / 2, y: oy };
+                S = { x: F.x, y: -40 };
             }
-        });
-    }, { threshold: 0.15 });
 
-    revealEls.forEach(el => observer.observe(el));
+            textBox = {
+                x0: t.left - r.left - 16, x1: t.right - r.left + 16,
+                y0: t.top - r.top - 16, y1: t.bottom - r.top + 16
+            };
+
+            const dx = F.x - S.x, dy = F.y - S.y;
+            L = Math.hypot(dx, dy) || 1;
+            ax = dx / L; ay = dy / L;
+            px = -ay; py = ax;
+
+            const spread = wide ? H * 0.62 : W * 0.75;
+            const count = Math.round(Math.min(wide ? 320 : 150, Math.max(70, (W * H) / 5200)));
+            particles = Array.from({ length: count }, () => spawn(Math.random() * L, spread));
+        };
+
+        const pos = (p, u, time) => {
+            const c = smooth(0.3, 0.97, u / L);
+            const jitter = Math.sin(time * 0.0009 + p.ph + u * 0.01) * 14 * (1 - c);
+            const v = (p.v0 + jitter) * (1 - c) + p.v0 * 0.035 * c;
+            return [S.x + ax * u + px * v, S.y + ay * u + py * v, c];
+        };
+
+        const draw = (p, time) => {
+            const [x, y, c] = pos(p, p.u, time);
+            if (x < -20 || x > W + 20 || y < -20 || y > H + 20) return;
+
+            const near = Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 160);
+            const k = Math.min(1, c + near * 0.6);
+            let a = 0.26 + 0.56 * k;
+            if (textBox && x > textBox.x0 && x < textBox.x1 && y > textBox.y0 && y < textBox.y1) a *= 0.18;
+            const col = mix(GREY, p.hue, k);
+
+            if (c < 0.08 && near < 0.05) {
+                const s = p.size * 1.6;
+                ctx.fillStyle = rgba(col, a);
+                ctx.fillRect(x, y, s, s);
+                return;
+            }
+
+            const [x0, y0] = pos(p, Math.max(0, p.u - (6 + 26 * c)), time);
+            ctx.strokeStyle = rgba(col, a);
+            ctx.lineWidth = p.size;
+            ctx.beginPath();
+            ctx.moveTo(x0, y0);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+        };
+
+        const frame = (time) => {
+            ctx.clearRect(0, 0, W, H);
+            for (const p of particles) {
+                const t = p.u / L;
+                p.u += p.sp * (0.55 + 1.6 * t * t);
+                if (p.u >= L) Object.assign(p, spawn(0, p.spread));
+                draw(p, time);
+            }
+            raf = requestAnimationFrame(frame);
+        };
+
+        const drawStatic = () => {
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach((p) => draw(p, 0));
+        };
+
+        const start = () => {
+            if (reduceMotion || raf || !inView || document.hidden) return;
+            raf = requestAnimationFrame(frame);
+        };
+        const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+
+        const relayout = () => {
+            layout();
+            if (reduceMotion) drawStatic();
+        };
+
+        relayout();
+        start();
+
+        let pending = 0;
+        const ro = new ResizeObserver(() => {
+            cancelAnimationFrame(pending);
+            pending = requestAnimationFrame(relayout);
+        });
+        ro.observe(hero);
+        ro.observe(card);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+
+        new IntersectionObserver((entries) => {
+            inView = entries[0].isIntersecting;
+            inView ? start() : stop();
+        }).observe(hero);
+
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+        hero.addEventListener('pointermove', (e) => {
+            const r = hero.getBoundingClientRect();
+            pointer.x = e.clientX - r.left;
+            pointer.y = e.clientY - r.top;
+        });
+        hero.addEventListener('pointerleave', () => { pointer.x = -9999; pointer.y = -9999; });
+    }
+
+    /* ---------- Demo del analista IA ---------- */
+    const scenarios = [
+        {
+            q: '¿Por qué bajó el margen en marzo?',
+            a: 'El 68% de la caída se concentra en 3 rutas de Lima Norte por sobrecostos de flete. Consolidar envíos los martes y jueves recupera parte del margen.',
+            title: 'Sobrecosto de flete por ruta',
+            bars: [['Norte A', 92, '+18%', 1], ['Norte B', 78, '+15%', 1], ['Norte C', 66, '+13%', 1], ['Centro', 30, '+6%', 0], ['Sur', 16, '+3%', 0]],
+            action: 'Alerta semanal de margen por ruta activada'
+        },
+        {
+            q: '¿Qué productos se quedan sin stock esta semana?',
+            a: '4 SKU cruzarán su punto de reorden antes del viernes. Con la demanda proyectada, el primero se agota el miércoles.',
+            title: 'Días de cobertura de inventario',
+            bars: [['SKU-1042', 14, '2 días', 1], ['SKU-0877', 21, '3 días', 1], ['SKU-1310', 28, '4 días', 1], ['SKU-0563', 35, '5 días', 1], ['SKU-0219', 84, '12 días', 0]],
+            action: 'Orden de compra en borrador enviada a Compras'
+        },
+        {
+            q: '¿Qué clientes tienen riesgo de abandono?',
+            a: '37 cuentas muestran menos uso y más tickets en los últimos 30 días. Prioriza 12: concentran la mayor facturación.',
+            title: 'Riesgo de abandono por segmento',
+            bars: [['Corporat.', 84, 'Alto', 1], ['Pyme', 63, 'Medio', 1], ['Retail', 44, 'Medio', 0], ['Educación', 24, 'Bajo', 0], ['Salud', 15, 'Bajo', 0]],
+            action: 'Lista priorizada sincronizada con el CRM'
+        }
+    ];
+
+    const stages = [...card.querySelectorAll('.stages li')];
+    const userMsg = card.querySelector('.msg-user');
+    const qEl = card.querySelector('.q');
+    const typing = card.querySelector('.typing');
+    const answer = card.querySelector('.answer');
+    const chart = card.querySelector('.chart');
+    const chartTitle = card.querySelector('.chart-title');
+    const barsEl = card.querySelector('.bars');
+    const action = card.querySelector('.action');
+    const actionText = card.querySelector('.action-text');
+    const demoToggle = card.querySelector('.demo-toggle');
+
+    const state = { paused: false, offscreen: false };
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const hold = async (ms) => {
+        let t = 0;
+        while (t < ms) {
+            await sleep(40);
+            if (!state.paused && !state.offscreen && !document.hidden) t += 40;
+        }
+    };
+
+    const setStage = (i) => stages.forEach((el, idx) => {
+        el.classList.toggle('is-active', idx === i);
+        el.classList.toggle('is-done', idx < i);
+    });
+
+    const reset = (s) => {
+        qEl.textContent = '';
+        answer.textContent = '';
+        chart.classList.remove('is-on');
+        action.classList.remove('is-on');
+        chartTitle.textContent = s.title;
+        actionText.textContent = 'Acción pendiente…';
+        barsEl.innerHTML = s.bars.map(([label, v, value, hi], i) =>
+            `<li class="bar${hi ? ' is-hi' : ''}"><span>${label}</span><span class="bar-track"><span class="bar-fill" style="--v:${v}%;--d:${(i * 0.08).toFixed(2)}s"></span></span><span class="bar-value">${value}</span></li>`
+        ).join('');
+    };
+
+    const play = async (s) => {
+        reset(s);
+        setStage(0);
+        await hold(600);
+        userMsg.classList.add('is-typing');
+        for (const ch of s.q) { qEl.textContent += ch; await hold(30); }
+        userMsg.classList.remove('is-typing');
+        await hold(350);
+
+        setStage(1);
+        typing.classList.add('is-on');
+        await hold(1200);
+        typing.classList.remove('is-on');
+
+        setStage(2);
+        const words = s.a.split(' ');
+        for (let i = 0; i < words.length; i++) {
+            answer.textContent += (i ? ' ' : '') + words[i];
+            await hold(55);
+        }
+        await hold(250);
+        chart.classList.add('is-on');
+        await hold(1100);
+
+        setStage(3);
+        actionText.textContent = s.action;
+        action.classList.add('is-on');
+        await hold(4600);
+    };
+
+    if (reduceMotion) {
+        demoToggle.hidden = true;
+    } else {
+        demoToggle.addEventListener('click', () => {
+            state.paused = !state.paused;
+            demoToggle.setAttribute('aria-pressed', String(state.paused));
+            demoToggle.setAttribute('aria-label', state.paused ? 'Reanudar demostración' : 'Pausar demostración');
+        });
+
+        new IntersectionObserver((entries) => {
+            state.offscreen = !entries[0].isIntersecting;
+        }).observe(card);
+
+        (async () => {
+            await hold(2800);
+            let i = 1;
+            for (;;) {
+                await play(scenarios[i]);
+                i = (i + 1) % scenarios.length;
+            }
+        })();
+    }
+
+    /* ---------- Línea de proceso ---------- */
+    const track = document.querySelector('.track');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        track.classList.add('is-live');
+    } else {
+        const io = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                track.classList.add('is-live');
+                io.disconnect();
+            }
+        }, { threshold: 0.35 });
+        io.observe(track);
+    }
+})();
 </script>
 
 </body>
